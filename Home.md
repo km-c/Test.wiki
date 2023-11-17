@@ -15,8 +15,10 @@ Memory:2 GB
 **Hard Drive**:20 GB
 **Graphics Card** (AMD):DirectX 10.1 compatible with 512 MB RAM (ATI RADEON 3000, 4000, 5000 OR 6000 series, with ATI RADEON 3870 or higher performance)
 **Graphics Card **(NVIDIA):DirectX 10.0 compatible with 512 MB RAM (NVIDIA GEFORCE 8, 9, 200, 300, 400 OR 500 series with NVIDIA GEFORCE 8800 GT or higher performance)
-Sound card:DirectX compatible
-Keyboard and Mouse
+1. Sound card:DirectX compatible
+2.  Keyboard and Mouse
+
+
 
 
 
