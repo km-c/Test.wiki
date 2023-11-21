@@ -1,0 +1,659 @@
+<%/**
+			 * Copyright (C) 2005 New Wireless Services, Inc.
+			 * All rights reserved.  These computer programs, listings, and
+			 * specificaions are the property of New Wireless Services, 
+			 * Inc. and may not be copied, stored, used or transmitted, in
+			 * whole or in part, in any for or by any means, without the
+			 * prior written permission of New Wireless Services, Inc. 
+			 */%>
+<%
+	/**
+	 * @author Tilak M $Author: nallavelli.sunil $ Author: Karunakar
+	 * @version 1.0 $Id: //depot/xb/MSP1.0/MSP-BSS/Portals/ccui/main/webapp/mspCare/customerService.jsp#3 $ 
+	 * $DateTime: 2023/09/01 18:10:21 $ $Change: 225094 $
+	 */
+%>
+<%@ taglib uri="/WEB-INF/struts-html" prefix="html"%>
+<%@ taglib uri="/WEB-INF/struts-bean" prefix="bean"%>
+<%@ taglib uri="/WEB-INF/struts-logic" prefix="logic"%>
+<%@ taglib uri="/WEB-INF/struts-nested" prefix="nested"%>
+<%@ taglib uri="/WEB-INF/struts-tiles" prefix="tiles"%>
+<%@ taglib uri="rbs" prefix="rbs"%>
+<%@ page import="net.bcgi.voyager.ui.common.constants.msp.MspVoyagerConstants"%>
+<%@page import="net.bcgi.voyager.ui.common.CCUIProperties"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="java.util.List"%>
+<%
+	String HOSTURL = request.getContextPath() + "/";
+	net.bcgi.voyager.ui.formdata.VoyagerSession voyagerses = (net.bcgi.voyager.ui.formdata.VoyagerSession) session
+			.getAttribute("VoyagerSession");
+	String loginAcceptFlag = voyagerses.getUserInfo()
+			.getMultipleLoginAllowed();
+%>
+<link rel="stylesheet" type='text/css' href='<%=HOSTURL%><%=session.getAttribute("pageCss")%>/bcgiStyle.css'>
+
+<%
+	net.bcgi.voyager.ui.formdata.VoyagerSession voyagerses1 = (net.bcgi.voyager.ui.formdata.VoyagerSession) session
+			.getAttribute("VoyagerSession");
+
+	boolean network = voyagerses1.getAccountSummaryInfo().isnIT();
+	boolean imsiFlgSearch = voyagerses1.getAccountSummaryInfo()
+			.isImsiSearch();
+	List list1 = voyagerses1.getAccountSummaryInfo()
+			.getMspSummaryInfo().getIdTypesList();
+%>
+
+<script language="javascript">
+function accountSearchFunction()
+{
+document.CustomerServiceForm.action="custServicev.do?dispmethd=search";
+document.CustomerServiceForm.submit();
+}
+function focusfun()
+{
+	if(document.getElementById("idtype")!= null ){
+		document.getElementById("lastName").focus();
+	}
+	else
+	{
+		document.getElementById("idvalue").focus();
+	}
+}
+</script>
+<html:form action="/custServicev.do?dispmethd=search" focus="lastName" onsubmit="document.getElementById('submit_btn').innerHTML='<img src='<%= session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/gel_btn_status.gif>';window.status='Form Submitted, Please wait...';return true;">
+<table width="100%" border="0" cellspacing="0" cellpadding="0" align="center">
+<tr>
+<td width="18%" valign="top">
+<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<tr>
+    	  <td height="30"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="6" /></td>
+  		</tr>
+  		
+<tr>
+<td style="padding-left: 10px">
+<rbs:access operationName="P1841">
+<div id="action">
+						<li><a href="mspaddcust.do?dispmethd=cust"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="addCustomer.btn" /></div>
+						</span></a></li>
+						</div>
+</rbs:access>
+</td>
+</tr>
+<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+<tr>
+<td style="padding-left: 10px">
+<nested:present name="VoyagerSession" property="accountSummaryInfo.audit">
+<nested:equal name="VoyagerSession" property="accountSummaryInfo.audit" value="YES">
+<div id="action">
+						<li>
+						<nested:present name="VoyagerSession" property="accountSummaryInfo.subAudit">
+							<nested:equal name="VoyagerSession" property="accountSummaryInfo.subAudit" value="AUDIT">
+								<a href="showReports.do?dispmethd=showReports">
+							</nested:equal>
+							<nested:equal name="VoyagerSession" property="accountSummaryInfo.subAudit" value="VOUCHER">
+								<a href="makepayadj.do?dispmethd=showVoucherSearch">
+							</nested:equal>
+							<nested:equal name="VoyagerSession" property="accountSummaryInfo.subAudit" value="ORACLEBI">
+								<a href="<%=CCUIProperties.getProperty(
+										"ORACLEBIURL").toString()%>" target="blank">
+							</nested:equal>
+							</nested:present>
+						<span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="Audit.trail.btn" /></div>
+						</span></a></li>
+						</div>
+  	      
+  	      </nested:equal>
+  	      </nested:present>
+</td>
+</tr>
+<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+<tr>
+<td style="padding-left: 10px">
+<rbs:access operationName="P1838">
+<div id="action">
+						<li><a href="mspportin.do?dispmethd=showPortInMobileNumber"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="MNPServices.btn" /></div>
+						</span></a></li>
+						</div>
+</rbs:access>
+</td>
+</tr>
+<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+<tr>
+<td style="padding-left: 10px">					
+<rbs:access operationName="P1846">				    
+<div id="action">
+						<li><a href="otherservices.do?dispmethd=call"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="Disassociate.OrderId.btn" /></div>
+						</span></a></li>
+						</div>
+	
+</rbs:access>
+</td>
+</tr>
+<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+<tr>
+<td style="padding-left: 10px">
+<rbs:access operationName="P1851"><div id="action">
+						<li><a href="balanceadjustment.do?dispmethd=call"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="Configurations.btn" /></div>
+						</span></a></li>
+						</div>
+	         	      
+	         	      </rbs:access>
+	         	</td>
+</tr>
+
+
+<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+<tr>
+<!-- MSISDN REGISTRATION  P7619-->
+<td style="padding-left: 10px">
+<rbs:access operationName="P7619"><div id="action">
+						<li><a href="msisdnregistration.do?dispmethd=call"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="MsisdnRegistration.btn" /></div>
+						</span></a></li>
+						</div>
+	         	      
+	         	      </rbs:access>
+	         	</td>
+</tr>
+
+
+<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+  	<tr>	
+ <!-- imei enquiry P7630-->
+<td style="padding-left: 10px">
+<rbs:access operationName="P7630"><div id="action">
+						<li><a href="imeienquiry.do?dispmethd=call"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="ImeiEnquiry.btn" /></div>
+						</span></a></li>
+						</div>
+	         	      
+	         	      </rbs:access>
+	         	</td>
+</tr>
+
+				
+
+				<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+  		
+  		<!-- Activate Tp P7671-->
+  	<%--   <tr>	
+ 
+<td style="padding-left: 10px">
+<rbs:access operationName="P7671"><div id="action">
+						<li><a href="activationtp.do?dispmethd=call"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="activateTP.btn" /></div>
+						</span></a></li>
+						</div>
+	         	      
+	         	      </rbs:access>
+	         	</td>
+</tr>--%>
+
+<!-- License Check P8001-->
+    <tr>	
+ 
+<td style="padding-left: 10px">
+<rbs:access operationName="P8001"><div id="action">
+						<li><a href="msp5GProvision.do?dispmethd=licenceCheck"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="licenseCheck.btn" /></div>
+						</span></a></li>
+						</div>
+	         	      
+	         	      </rbs:access>
+	         	</td>
+</tr>
+
+<tr>
+    	  <td height="5"><img src="<%=session.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr> 		
+<!--  <tr>
+<td style="padding-left: 10px">
+<rbs:access operationName="P1874">			
+<div id="action"><a href="caccount.do?dispmethd=renewals"><span><div class="buttonSize_120"><bean:message bundle="CsrResources" key="ca.renewals.btn" /></div></span></a></div>								
+</rbs:access>
+</td>
+</tr>-->
+<!--added by surya for removing session -->
+<%
+	if (loginAcceptFlag != null
+				&& loginAcceptFlag.equalsIgnoreCase("NO")) {
+%>
+<tr>
+<td style="padding-left: 10px">
+<rbs:access operationName="P1862"><div id="action">
+						<li><a href="logout.do?method=showSessionUsers"><span>
+						<div class="buttonSize_120"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="SessionUser.btn" /></div>
+						</span></a></li>
+						</div>
+	         	      
+	         	      </rbs:access>
+	         	</td>
+</tr>
+<tr>
+    	  <td height="5"><img src="<%=session
+							.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+
+<%
+	}
+%>
+</table>
+</td>
+<td><!-- From here we need to make as single -->
+<table width="50%" border="0" cellspacing="0" cellpadding="0" align="<%=session.getAttribute("pageLeft")%>">
+  <tr>
+    <td align="<%=session.getAttribute("pageLeft")%>" class="blkTxt">
+	  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.welcome" />&nbsp;&nbsp;<bean:write name="VoyagerSession" property="userInfo.userName" />,
+	  <bean:write name="VoyagerSession" property="userInfo.displayText" /></td>
+  </tr>
+  <tr>
+	<td>&nbsp;</td>
+  </tr>
+  
+    
+    <%
+          	if (network == true) {
+          %>
+    
+     <tr>
+    <td width="100%" valign="top">
+    
+	  <table width="615" border="0" cellspacing="0" cellpadding="0" align="center" class="fixedTable" id="search_header">
+  		<tr>
+    	  <td width="15" class="searchHeader_L" style="text-align:center;">&nbsp;</td>
+		  <td class="searchHeader"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.customerservicescare" /></td>
+		  <td width="15" class="searchHeader_R">&nbsp;</td>
+  		</tr>
+  		<tr>
+    	  <td colspan="3" height="1" class="color_9fb3b7"><img src="<%=session
+							.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+  		<tr>
+    	  <td colspan="3" class="searchBox">
+		    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+		      <tr>
+			    <td colspan="3">&nbsp;</td>
+		      </tr>
+		    <%
+		    	if (imsiFlgSearch == true) {
+		    %>
+		      <tr>
+			    <td align="<%=session.getAttribute("pageLeft")%>" colspan="3" class="blkTxt" style="padding-<%=session.getAttribute("pageLeft")%>:20px;">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note5" />&nbsp;&nbsp;
+				  
+		      </tr>
+		      <%
+		      	} else {
+		      %>
+		       <tr>
+			    <td align="<%=session.getAttribute("pageLeft")%>" colspan="3" class="blkTxt" style="padding-<%=session.getAttribute("pageLeft")%>:20px;">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note4" />&nbsp;&nbsp;
+				  
+		      </tr>
+		      <%
+		      	}
+		      %>
+		      <tr>
+			    <td colspan="3">&nbsp;</td>
+		      </tr>
+		      <tr height="29">
+			    <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel" width="40%">
+			      <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.lastname" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				<html:text property="lastName" size="30" maxlength="30" styleClass="field" style="width:125px;" /></td>
+		      </tr>
+		      <tr height="29">
+			    <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.msisdn" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				<html:text property="msisdn2" size="30" styleClass="field" maxlength="15" style="width:125px;"/></td>
+		      </tr>
+			  <tr height="29">
+			     <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.accountid" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:text property="accountid" size="30" maxlength="10" styleClass="field" style="width:125px;" /></td>
+				  </tr>
+				  
+				  <tr height="29">
+			     <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="accountform.label.sim" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:text property="simvalue" size="30" maxlength="25" styleClass="field" style="width:125px;" /></td>
+				  </tr>
+			 <tr height="29">
+			     <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.mykadidtype" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:select size="1" property="idtype" styleClass="field" style="width:135px;">
+								    	<html:option value="0"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.select" /></html:option>
+										    	<!--<html:option value="MYKAD"><bean:message bundle='<%=session.getAttribute("pageBundle")
+										.toString()%>' key="label.kadid" /></html:option>
+										    	<html:option value="PASSPORT"><bean:message bundle='<%=session
+											.getAttribute("pageBundle")
+											.toString()%>' key="label.pasport" /></html:option>
+										 -->
+										 <bean:define id="idtypelist" name="VoyagerSession"
+											property="accountSummaryInfo.mspSummaryInfo.idTypesList" type="java.util.List" />
+											<html:options collection="idtypelist" property="key" labelProperty="value" />	
+										
+				 </html:select></td>
+			 </tr>
+				  <tr>
+				  <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.mykadid" />:</td>
+			    <td align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;" colspan="2">
+				  <html:text property="idvalue" size="30" maxlength="20" styleClass="field" style="width:125px;" /></td>
+			    	 </tr>
+			    	 
+			    	 
+			    	 <tr height="29">
+			     <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.nitid" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:text property="TaxID" size="30" maxlength="21" styleClass="field" style="width:125px;" /></td>
+				  </tr>
+				  
+				  <%--IMSI SEARCH --%>
+				   <%
+				   	if (imsiFlgSearch == true) {
+				   %>
+				    	 <tr height="29">
+			     <td align="<%=session.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.imsi" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:text property="imsivalue" size="30" maxlength="21" styleClass="field" style="width:125px;" /></td>
+				  </tr>
+			    	 <%
+			    	 	}
+			    	 %>
+				 
+			    	 <tr>
+    	  <td colspan="3" height="1"><img src="<%=session
+											.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="10" /></td>
+  		</tr>
+ 
+			    	 <tr>
+			    	 <td align="center" colspan="3">
+				  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+					  <td width="50%" height="28" align="<%=session.getAttribute("pageRight")%>" valign="top">
+					    <div id="action" style="float: <%=session.getAttribute("pageRight")%>"><li>
+         					<div id="search_id" >
+         						<a  href="#" onclick="accountSearchFunction();"> 
+					    		<span><div class="buttonSize_60" style="width:68px;text-align: center;"><bean:message key="button.search" bundle='<%=session.getAttribute("pageBundle").toString()%>' /></div></span></a>
+					    	</div>
+					    </li></div>
+					    <!--<div id="submit_btn" style="display:inline;">
+	         			  <html:image bundle='<%=session.getAttribute("pageBundle")
+										.toString()%>' srcKey='image.search_btn' property="search" tabindex="1" tabindex="0" 
+	         			    onmouseover="this.src='<%=session
+												.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/search_btn_hover.jpg';"
+	         				onmouseout="this.src='<%=session
+												.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/search_btn.jpg';" />
+	         			</div>
+         			  --></td>
+					  <td width="50%" align="<%=session.getAttribute("pageLeft")%>" valign="top">
+						<div id="action" style="float: <%=session.getAttribute("pageLeft")%>">
+							<li>
+								<a href="custService.do?dispmethd=cancel">
+									<span>
+										<div class="buttonSize_60" style="width:68px;text-align: center;"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="button.cancel" /></div>
+									</span>
+								</a>
+							</li>
+						</div>
+	         	      	 <!--<div style="display:inline;">&nbsp;&nbsp; <html:link href="custService.do?dispmethd=cancel">
+						    <html:img border="0" bundle='<%=session.getAttribute(
+												"pageBundle").toString()%>' srcKey="image.cancel_btn" onmouseover="this.src='<%=session
+														.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/cancel_btn_hover.jpg';"
+	         	      onmouseout="this.src='<%=session
+														.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/cancel_btn.jpg';"  /></html:link></div>-->
+	         	      </td>
+		       		</tr>
+		       	  </table>
+			    </td>
+			    	 </tr>     
+		    </table>
+    	  </td>
+	    </tr>
+		    </table>
+		  </td>
+	    </tr>
+		    
+		    	<%
+		    		    		}
+		    		    	%>
+		    	
+		   <%
+		    			   	if (network == false) {
+		    			   %>
+		    	
+		    	<tr>
+    <td width="100%" valign="top">
+    
+		    	 <table width="615" border="0" cellspacing="0" cellpadding="0" align="center" class="fixedTable" id="search_header">
+  		<tr>
+    	  <td width="15" class="searchHeader_L" style="text-align:center;">&nbsp;</td>
+		  <td class="searchHeader"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.customerservicescare" /></td>
+		  <td width="15" class="searchHeader_R">&nbsp;</td>
+  		</tr>
+  		<tr>
+    	  <td colspan="3" height="1" class="color_9fb3b7"><img src="<%=session
+													.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="1" /></td>
+  		</tr>
+  		<tr>
+    	  <td colspan="3" class="searchBox">
+		    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+		      <tr>
+			    <td colspan="3">&nbsp;</td>
+		      </tr>
+		      <%
+		      	if (imsiFlgSearch == true) {
+		      %>
+		      <tr>
+			    <td align="<%=session
+												.getAttribute("pageLeft")%>" colspan="3" class="blkTxt" style="padding-<%=session
+												.getAttribute("pageLeft")%>:20px;">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note6" />&nbsp;&nbsp;
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note2" />&nbsp;&nbsp;
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note3" /></td>
+		      </tr>
+		      <%
+		      	} else {
+		      %>
+		       <tr>
+			    <td align="<%=session
+												.getAttribute("pageLeft")%>" colspan="3" class="blkTxt" style="padding-<%=session
+												.getAttribute("pageLeft")%>:20px;">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note1" />&nbsp;&nbsp;
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note2" />&nbsp;&nbsp;
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.note3" /></td>
+		      </tr>
+		      <%
+		      	}
+		      %>
+		      <tr>
+			    <td colspan="3">&nbsp;</td>
+		      </tr>
+		      <tr height="29">
+			    <td align="<%=session
+													.getAttribute("pageRight")%>" class="fieldLabel" width="40%">
+			      <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.lastname" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				<html:text property="lastName" size="30" maxlength="30" styleClass="field" style="width:125px;" /></td>
+		      </tr>
+		      <tr height="29">
+			    <td align="<%=session
+													.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.msisdn" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				<html:text property="msisdn2" size="30" styleClass="field" maxlength="15" style="width:125px;"/></td>
+		      </tr>
+			  <tr height="29">
+			     <td align="<%=session
+													.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.accountid" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:text property="accountid" size="30" maxlength="10" styleClass="field" style="width:125px;" /></td>
+				  </tr>
+				  <tr height="29">
+			     <td align="<%=session
+													.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="accountform.label.sim" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:text property="simvalue" size="30" maxlength="25" styleClass="field" style="width:125px;" /></td>
+				  </tr>
+			 <tr height="29">
+			     <td align="<%=session
+													.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.mykadidtype" />:</td>
+			    <td colspan="2" align="<%=session.getAttribute("pageLeft")%>" style="padding-<%=session.getAttribute("pageLeft")%>:5px;">
+				  <html:select size="1" property="idtype" styleClass="field" style="width:135px;">
+								    	<html:option value="0"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.select" /></html:option>
+										    	<!--<html:option value="MYKAD"><bean:message bundle='<%=session.getAttribute(
+														"pageBundle")
+														.toString()%>' key="label.kadid" /></html:option>
+										    	<html:option value="PASSPORT"><bean:message bundle='<%=session
+																	.getAttribute(
+																			"pageBundle")
+																	.toString()%>' key="label.pasport" /></html:option>
+										 -->
+										 <bean:define id="idtypelist" name="VoyagerSession"
+											property="accountSummaryInfo.mspSummaryInfo.idTypesList" type="java.util.List" />
+										<html:options collection="idtypelist" property="key" labelProperty="value" />
+				 </html:select></td>
+			 </tr>
+				  <tr>
+				  <td align="<%=session
+													.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="customerservice.label.mykadid" />:</td>
+			    <td align="<%=session
+													.getAttribute("pageLeft")%>" style="padding-<%=session
+													.getAttribute("pageLeft")%>:5px;" colspan="2">
+				  <html:text property="idvalue" size="30" maxlength="20" styleClass="field" style="width:125px;" /></td>
+			    	 </tr>
+			    	 
+			    	  <%--IMSI SEARCH --%>
+				  
+				  <%
+				  				  	if (imsiFlgSearch == true) {
+				  				  %>
+				    	 <tr height="29">
+			     <td align="<%=session
+																.getAttribute("pageRight")%>" class="fieldLabel">
+				  <bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="label.imsi" />:</td>
+			    <td colspan="2" align="<%=session
+																.getAttribute("pageLeft")%>" style="padding-<%=session
+																.getAttribute("pageLeft")%>:5px;">
+				  <html:text property="imsivalue" size="30" maxlength="21" styleClass="field" style="width:125px;" /></td>
+				  </tr>
+			    	 <%
+			    	 	}
+			    	 %>
+			    	 
+			    	 
+			    	 <tr>
+    	  <td colspan="3" height="1"><img src="<%=session
+															.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/s.gif" width="1" height="10" /></td>
+  		</tr>
+ 
+			    	 <tr>
+			    	 <td align="center" colspan="3">
+				  <table width="100%" border="0" cellspacing="0" cellpadding="0">
+					<tr>
+					  <td width="50%" height="28" align="<%=session
+													.getAttribute("pageRight")%>" valign="top">
+					    <div id="action" style="float: <%=session
+													.getAttribute("pageRight")%>"><li>
+         					<div id="search_id" >
+         						<a  href="#" onclick="accountSearchFunction();"> 
+					    		<span><div class="buttonSize_60" style="width:68px;text-align: center;"><bean:message key="button.search" bundle='<%=session.getAttribute("pageBundle").toString()%>' /></div></span></a>
+					    	</div>
+					    </li></div>
+					    <!--<div id="submit_btn" style="display:inline;">
+	         			  <html:image bundle='<%=session.getAttribute(
+														"pageBundle")
+														.toString()%>' srcKey='image.search_btn' property="search" tabindex="1" tabindex="0" 
+	         			    onmouseover="this.src='<%=session
+																.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/search_btn_hover.jpg';"
+	         				onmouseout="this.src='<%=session
+																.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/search_btn.jpg';" />
+	         			</div>
+         			  --></td>
+					  <td width="50%" align="<%=session
+																.getAttribute("pageLeft")%>" valign="top">
+						<div id="action" style="float: <%=session
+																.getAttribute("pageLeft")%>">
+							<li>
+								<a href="custService.do?dispmethd=cancel">
+									<span>
+										<div class="buttonSize_60" style="width:68px;text-align: center;"><bean:message bundle='<%=session.getAttribute("pageBundle").toString()%>' key="button.cancel" /></div>
+									</span>
+								</a>
+							</li>
+						</div>
+	         	      	 <!--<div style="display:inline;">&nbsp;&nbsp; <html:link href="custService.do?dispmethd=cancel">
+						    <html:img border="0" bundle='<%=session
+																		.getAttribute(
+																				"pageBundle")
+																		.toString()%>' srcKey="image.cancel_btn" onmouseover="this.src='<%=session
+																		.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/cancel_btn_hover.jpg';"
+	         	      onmouseout="this.src='<%=session
+																		.getAttribute(MspVoyagerConstants.PAGE_IMG)%>/cancel_btn.jpg';"  /></html:link></div>-->
+	         	      </td>
+		       		</tr>
+		       	  </table>
+			    </td>
+			    	 </tr>     
+		    </table>
+    	  </td>
+	    </tr>
+		    </table>
+		     </td>
+	    </tr>
+		    	
+		    	 <%
+		    			    	 	}
+		    			    	 %>
+		    
+		    
+		    
+    	 
+	  </table>
+<!-- till here we need to make as single -->
+</td>
+</tr>
+<tr>
+	<td>&nbsp;</td>
+	<td>
+	<table width="615" cellspacing="0" cellpadding="0" align="<%=session
+																.getAttribute("pageLeft")%>">
+  	    <tr>
+  	      <td class="white-cnr_bL">&nbsp;</td>
+  		  <td class="white-cnr_bR">&nbsp;</td>
+	    </tr>
+	  </table>
+	</td>
+</tr>
+</table>
+</html:form>
