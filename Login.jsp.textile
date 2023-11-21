@@ -1,0 +1,164 @@
+<%/*
+****************************************************************************
+ * File:login.jsp
+ * DESCRIPTION: This page for logging to the .
+ *  2005 BCGI Wireless Services, Inc.
+ *  All rights reserved.  These computer programs, listings and
+ *  specifications are the property of BCGI Wireless Services,
+ *  Inc. and may not be copied, stored, used or transmitted, in
+ *  whole or in part, in any form or by any means, without the
+ *  prior written permission of BCGI Wireless Services, Inc.
+ ****************************************************************************/%>
+<%/**
+ 	* @author Tilak $Author: kiranmai.kode $ Karunakar $
+ 	* @version $Id: //depot/xb/MSP1.0/MSP-BSS/Portals/ccui/main/webapp/login.jsp#1 $ 
+ 	* $DateTime: 2022/02/01 10:43:08 $ $Change: 219152 $
+ 	*/%>
+<%@ taglib uri="/WEB-INF/struts-html" prefix="html"%>
+<%@ taglib uri="/WEB-INF/struts-bean" prefix="bean"%>
+<%@ taglib uri="/WEB-INF/struts-logic" prefix="logic"%>
+<%@ taglib uri="/WEB-INF/struts-tiles" prefix="tiles"%>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title><bean:message key="login.title" /></title>
+<script language="JavaScript" src="scripts/stylescript.js"></script>
+<link rel="stylesheet" type="text/css" href="css/bcgi_styles.css">
+<script language="JavaScript" src="scripts/bcgi_mgnt.js"></script>
+<script language="JavaScript" src="scripts/focusScript.js"></script>
+<script language="JavaScript" src="scripts/imageSwap.js"></script> 
+<link rel="icon" type="image/x-icon" href="images/favicon.ico" ></link>
+<script language="JavaScript">
+ 
+<%-- Added to load the processing images during login only.--%>
+MM_preloadImages	('images/gel_status_btn2.gif',
+ 					 'images/gel_btn_status.gif');
+  function changeBtn (div) {
+	var btnDiv = document.getElementById(div);
+	var theForm = document.forms[0];
+	theForm.onsubmit = function(){btnDiv.innerHTML = "<img src='./images/gel_btn_status.gif' />";window.status='Form Submitted, Please wait...';return true;}
+}
+</script>
+</head >
+<%
+String dir = "LTR";
+if(session.getAttribute("pageDir") != null) {
+	dir = (String)session.getAttribute("pageDir"); 
+}
+String pageRight = "right";
+if(session.getAttribute("pageRight") != null) {
+	pageRight = (String)session.getAttribute("pageRight"); 
+}
+%>
+<body  leftmargin="0" topmargin="0" marginwidth="0" marginheight="0" onload="changeBtn('submit_btn');" dir="<%= dir%>">
+<html:form action="loginv.do" method="post" focus="network">
+<input type="hidden" name="dispmethd" value="login">
+<table  width="100%" border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td width="100%" valign="top"><tiles:insert page="/common/header.jsp" /></td>
+  </tr>
+  <tr>
+    <td  background="images/bg.gif" height="410" valign="top" align="center"  style="border-top-style: solid; border-top-width: 1">
+	 
+	 <table border="0" style="border-collapse: collapse" width="600" height="400" cellspacing="0" cellpadding="0" align="center" class="fixedTable" id="search_header">
+	 	<tr>
+	 		<td width="600" align="center" height="400" background="images/login_bg.gif">
+	 			<table width="93%"  border="0" style="padding-left:10px; border-collapse: collapse" cellspacing="0" cellpadding="0" align="center" class="fixedTable">
+	  	<tr>
+	      <td colspan="3" class="color_fff">
+		    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+			  <tr>
+				<td colspan="2" align="center"><tiles:insert page="/common/popuperror.jsp" /></td>
+			  </tr>
+			  <tr>
+			    <td colspan="2">&nbsp;</td>
+		      </tr>
+		      <tr> <td colspan="2">
+		      <table height="190" width="100%" border="0" cellspacing="0" cellpadding="0">
+		      <tr>
+		      <td width="35%" background="images/icon.jpg"></td>
+		      <td>
+		      	<table width="100%" border="0" cellspacing="0" cellpadding="0">
+		      	<tr>
+			    <td colspan="2" align="left" height="28" class="blkTxt"  style="padding-left:20px;" nowrap="nowrap">
+				  <bean:message key="login.label.message" /></td>
+		      </tr>
+		      <tr>
+			    <td colspan="2">&nbsp;</td>
+		      </tr>
+				      <tr>
+					    <td width="200" align="<%= pageRight%>" class="fieldLabel">
+					      <bean:message key="login.label.network" />:&nbsp;</td>
+					    <td width="315"><input type="text" name="network" size="25" maxlength="20" class="field" style="width:130px;" autocomplete="off" value=""/></td>
+				      </tr>
+				      <tr>
+					    <td width="200" align="<%= pageRight%>" class="fieldLabel">
+					      <bean:message key="login.label.username" />:&nbsp;</td>
+					    <td width="315"><input type="text" name="userName" size="25" maxlength="20" class="field" style="width:130px;" autocomplete="off" value=""/></td>
+				      </tr>
+				      <tr>
+					    <td align="<%= pageRight%>" class="fieldLabel"><bean:message key="login.label.password" />:&nbsp;</td>
+					    <td><input type="password" name="password" size="25" maxlength="25" class="field" style="width:130px;" autocomplete="off"  value=""/></td>
+					  </tr>
+				</table>
+				</td>
+			  </tr>
+			  </table></td></tr>
+		      <tr>
+			    <td colspan="2">&nbsp;</td>
+		      </tr>
+		      
+		      <tr>
+		        <td colspan="2">
+			      <table width="100%" border="0" cellspacing="0" cellpadding="0">
+				    <tr>
+					  <td width="80%" align="<%= pageRight%>">
+	         			<div id="submit_btn">   
+	         			   <html:image src="images/btn_grey_login.jpg" property="login" 
+	         			    onmouseover="this.src='images/btn_red_login.jpg';"
+	         				onmouseout="this.src='images/btn_grey_login.jpg';" />
+	         			</div>
+	         		 </td>
+					 <td align="left" style="padding-left:15px;">
+					      <html:link styleClass="navbody1" href="login.do?method=cancel">
+		         		    <html:img imageName="cancel" srcKey="image.cancel_btn" border="0"
+			  				onmouseover="this.src='images/cancel_btn_hover.jpg';" onmouseout="this.src='images/cancel_btn.jpg';" /></html:link>
+		       		</td>
+				    </tr>
+			      </table>
+		        </td>
+			  </tr>
+			  <tr>
+			    <td colspan="2">&nbsp;</td>
+		      </tr>
+			  <tr>
+				<td align="center" class="normalTxt" colspan="2" style="color:#3399FF">
+					<bean:message key="login.label.contactadmin" />
+				</td>
+			</tr>
+			</table>
+    	  </td>
+		</tr>
+	  </table>
+	 		</td>
+	 	</tr>
+	 </table>
+	</td>
+  </tr>
+  <tr>
+  <td bgcolor="#E5E5E5" height="153">
+		 <table width="100%" border="0" cellspacing="0" cellpadding="0" align="center"  id="search_header">
+		 	<tr valign="bottom" height="110">
+		 	<td align="right" style="padding-right: 10px"><font size="2" >Terms & Conditions | Site Map | Privacy and Security Information    
+		 	</font>
+		 	</td>
+		 	</tr>
+		 </table>
+	</td>
+  </tr>
+</table>
+</html:form>
+</body>
+</html>
